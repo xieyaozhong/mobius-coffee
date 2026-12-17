@@ -1,53 +1,45 @@
-# Mobius Coffee Business Website
+# Mobius Coffee｜官方網站
 
-這是 Mobius Coffee 的商業網站版本，可直接上傳到 GitHub Pages 展示，也可以進一步串接 Google Form / Firebase / Django 成為真正收資料的網站。
+> 品味就是對生活的認知  
+> 線上網址：https://xieyaozhong.github.io/mobius-coffee/
 
-## 已完成商業化功能
+Mobius Coffee（台中北屯精品咖啡館）的正式商業靜態官網，採用霧黑 × 暖木 × 金銅的深色精品烘焙美學，直接部署於 GitHub Pages（`main` 分支根目錄）。
 
-- 首頁商業文案與 CTA
-- SEO meta description / Open Graph 分享資訊
-- 今日菜單與分類篩選
-- 商品加入詢問
-- 線上訂位表單
-- 活動報名表單
-- IG 作品展示圖
-- 完整地址與一鍵導航
-- Google Maps / Apple Maps 導航
-- 複製地址功能
-- FAQ 常見問題
-- 手機版響應式設計
-- 後台 Demo 頁
+## 門市資訊
 
-## 店面資料
+- **地址**：台中市北屯區南京東路三段12巷28弄23號
+- **營業時間**：每日 12:00–20:00（公休另於 Instagram 公告）
+- **電話**：0975-818-368
+- **Email**：handsomeboy784@gmail.com
 
-地址：台中市北屯區南京東路三段12巷28弄23號  
-電話：04-0000-0000  
-Email：hello@mobiuscoffee.com
+## 主要功能
 
-## 如何讓表單真的收到資料
+- **即時營業狀態**：依台北時間自動顯示「營業中／目前休息中」。
+- **今日菜單與詢問清單**：支援 5 種分類篩選（全部／咖啡／甜點／限定／咖啡豆）、風味標籤、售完狀態，並可將多項商品累加至詢問清單自動帶入訂位表單。
+- **作品展示與燈箱**：12 張由品牌 IG 作品集裁切並壓縮為 WebP 的實景圖，支援點擊放大、鍵盤左右鍵切換與 `Esc` 關閉。
+- **線上訂位與 LINE 導流**：日期防呆（不可選過去日期）、電話驗證、產生專屬預約編號，並提供一鍵複製摘要、LINE 傳送確認與可選 Google Form 自動收單。
+- **咖啡路人盃活動報名**：前台報名即同步寫入後台紀錄。
+- **門市位置與導航**：嵌入互動式 Google 地圖，提供 Google Maps / Apple Maps 一鍵導航與地址複製。
+- **前後台即時聯動（`admin.html`）**：透過 `store.js` 共享 `localStorage` 資料，支援管理訂位狀態、活動報名、菜單新增／上下架、匯出 Excel 相容 CSV（UTF-8 BOM），以及直接在介面設定 LINE 與 Google Form 串接。
+- **SEO 與社群分享**：內建 `CafeOrCoffeeShop` JSON-LD 結構化資料、1200×630 JPEG Open Graph 分享圖（`assets/og-mobius.jpg`）、`canonical`、`robots.txt` 與 `sitemap.xml`。
 
-目前表單會在畫面顯示「送出成功」，但尚未連接真正資料庫。
+## 檔案結構
 
-最簡單商業上線方式：
+```text
+index.html        官網前台
+admin.html        門市管理後台（noindex）
+style.css         全站深色精品樣式系統（含響應式與燈箱）
+store.js          前後台共用資料層（localStorage / CSV / Google Form / LINE）
+script.js         前台互動邏輯
+admin.js          後台管理邏輯
+robots.txt        搜尋引擎索引規則
+sitemap.xml       網站地圖
+assets/
+  favicon.svg     ∞ 品牌網站圖示
+  og-mobius.jpg   1200×630 社群分享圖
+  photos/*.webp   壓縮優化後的 14 張品牌與餐點照片
+```
 
-1. 建立 Google Form
-2. 檢查 Google Form 原始碼取得 `formResponse` 網址
-3. 取得每個欄位的 `entry.xxxxx`
-4. 修改 `script.js` 裡面的：
-   - `GOOGLE_FORM_URL`
-   - `entry.姓名欄位ID`
-   - `entry.電話欄位ID`
-   - `entry.日期欄位ID`
-   - `entry.時間欄位ID`
-   - `entry.人數欄位ID`
-   - `entry.備註欄位ID`
+## Google Form 與 LINE 串接
 
-## 更完整的正式版可以升級
-
-- Firebase Firestore 儲存訂位與活動資料
-- Django 後台管理菜單、訂位、活動
-- Email 通知
-- LINE Notify / LINE Bot 通知
-- 自訂網域
-- Google Analytics
-- Search Console
+詳細步驟請參考 [FORM_SETUP.md](FORM_SETUP.md)。現在可直接於 `admin.html` 的「門市設定與串接」分頁貼上網址，無需修改程式碼。

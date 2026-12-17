@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://xieyaozhong.github.io/mobius-coffee/sitemap.xml

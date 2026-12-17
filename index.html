@@ -2,279 +2,516 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mobius Coffee｜台中北屯精品咖啡・自家烘焙・手作甜點</title>
+  <meta name="description" content="Mobius Coffee 位於台中市北屯區南京東路三段靜謐巷弄，提供自家烘焙精品咖啡、單品手沖、手作焦糖布丁與甜點、咖啡路人盃活動報名與線上訂位。" />
+  <meta name="theme-color" content="#0c0a09" />
+  <link rel="canonical" href="https://xieyaozhong.github.io/mobius-coffee/" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
-  <title>Mobius Coffee｜台中北屯精品咖啡、手沖、甜點、活動訂位</title>
-  <meta name="description" content="Mobius Coffee 位於台中市北屯區，提供精品咖啡、手沖咖啡、甜點、咖啡活動報名與線上訂位服務。" />
-  <meta name="keywords" content="Mobius Coffee, 台中咖啡, 北屯咖啡, 手沖咖啡, 咖啡活動, 咖啡路人盃" />
-
-  <meta property="og:title" content="Mobius Coffee｜台中北屯精品咖啡" />
-  <meta property="og:description" content="精品咖啡、手沖、甜點、活動報名與線上訂位。" />
-  <meta property="og:image" content="assets/hero-coffee.svg" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mobius Coffee" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:url" content="https://xieyaozhong.github.io/mobius-coffee/" />
+  <meta property="og:title" content="Mobius Coffee｜品味就是對生活的認知" />
+  <meta property="og:description" content="台中北屯精品咖啡館。每日 12:00–20:00 提供單品手沖、義式拿鐵、手作甜點與線上預約。" />
+  <meta property="og:image" content="https://xieyaozhong.github.io/mobius-coffee/assets/og-mobius.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Mobius Coffee 霧黑陶杯拿鐵與溫潤木質吧台" />
 
-  <link rel="stylesheet" href="style.css" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mobius Coffee｜台中北屯精品咖啡" />
+  <meta name="twitter:description" content="品味就是對生活的認知。每日 12:00–20:00 提供精品咖啡、單品手沖與手作甜點。" />
+  <meta name="twitter:image" content="https://xieyaozhong.github.io/mobius-coffee/assets/og-mobius.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=2.0" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Mobius Coffee",
+    "description": "台中北屯精品咖啡館，提供自家烘焙義式咖啡、單品手沖、手作甜點與咖啡活動。",
+    "url": "https://xieyaozhong.github.io/mobius-coffee/",
+    "image": "https://xieyaozhong.github.io/mobius-coffee/assets/og-mobius.jpg",
+    "telephone": "+886-975-818-368",
+    "email": "handsomeboy784@gmail.com",
+    "servesCuisine": ["Specialty Coffee", "Pour Over", "Dessert"],
+    "priceRange": "NT$85–420",
+    "acceptsReservations": true,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "南京東路三段12巷28弄23號",
+      "addressLocality": "北屯區",
+      "addressRegion": "台中市",
+      "addressCountry": "TW"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "12:00",
+        "closes": "20:00"
+      }
+    ]
+  }
+  </script>
 </head>
-
 <body>
-  <div class="announcement">
-    今日營業 12:00–20:00｜線上訂位與活動報名開放中
+  <a class="skip-link" href="#main">跳至主要內容</a>
+
+  <div class="announcement" role="region" aria-label="營業公告">
+    <span class="status-pill" id="liveStatusPill">
+      <span class="status-dot" id="liveStatusDot" aria-hidden="true"></span>
+      <span id="liveStatusLabel">營業資訊載入中</span>
+    </span>
+    <span class="announcement-text" id="announcementText">每日 12:00–20:00 營業｜線上預約與「咖啡路人盃」報名開放中</span>
   </div>
 
-  <header class="topbar">
-    <a class="brand" href="#home">
-      <span class="brand-mark">∞</span>
-      <span>Mobius Coffee</span>
-    </a>
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#home" aria-label="Mobius Coffee 返回頂部">
+        <span class="brand-mark" aria-hidden="true">∞</span>
+        <span class="brand-text">
+          <strong>MOBIUS</strong>
+          <small>COFFEE</small>
+        </span>
+      </a>
 
-    <button class="nav-toggle" id="navToggle" aria-label="開啟選單">☰</button>
+      <nav class="nav" id="nav" aria-label="主要導覽">
+        <a href="#about">品牌理念</a>
+        <a href="#menu">今日菜單</a>
+        <a href="#events">咖啡活動</a>
+        <a href="#instagram">作品展示</a>
+        <a href="#map">門市資訊</a>
+        <a class="nav-cta" href="#reserve">立即訂位</a>
+      </nav>
 
-    <nav class="nav" id="nav">
-      <a href="#menu">菜單</a>
-      <a href="#reserve">訂位</a>
-      <a href="#events">活動</a>
-      <a href="#instagram">作品展示</a>
-      <a href="#map">位置</a>
-      <a class="admin-link" href="admin.html">後台 Demo</a>
-    </nav>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="開啟導覽選單" aria-expanded="false" aria-controls="nav">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow">Specialty Coffee · Taichung Beitun</p>
-        <h1>品味就是對生活的認知</h1>
-        <p>
-          Mobius Coffee 提供精品咖啡、單品手沖、甜點、咖啡活動與線上訂位。
-          適合日常休息、朋友聚會、品牌合作與咖啡體驗課程。
-        </p>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="home" aria-label="品牌主視覺">
+      <div class="hero-media">
+        <img src="assets/photos/hero-bar.webp" alt="Mobius Coffee 霧黑陶杯拿鐵拉花與溫潤木質吧台" width="1344" height="756" fetchpriority="high" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
 
-        <div class="business-info">
-          <span>營業時間：12:00–20:00</span>
-          <span>地址：台中市北屯區南京東路三段12巷28弄23號</span>
-        </div>
+      <div class="container hero-content">
+        <p class="eyebrow">Specialty Coffee · Taichung Beitun</p>
+        <h1 class="hero-title">
+          品味就是<br />
+          <em>對生活的認知</em>
+        </h1>
+        <p class="hero-lead">
+          藏身台中北屯靜謐巷弄的精品咖啡館。以自家中深焙濃縮、當季單品手沖與每日手作甜點，在霧黑與暖木的光影裡，留下一段不被打擾的日常餘韻。
+        </p>
 
         <div class="hero-actions">
-          <a class="btn primary" href="#reserve">立即線上訂位</a>
-          <a class="btn secondary" href="#menu">查看今日菜單</a>
+          <a class="btn btn-primary" href="#reserve">立即線上訂位</a>
+          <a class="btn btn-outline" href="#menu">探索今日菜單</a>
         </div>
-      </div>
 
-      <figure class="hero-visual">
-        <img src="assets/hero-coffee.svg" alt="Mobius Coffee 咖啡主視覺" />
-      </figure>
-    </section>
-
-    <section class="section trust-section">
-      <div class="trust-grid">
-        <article>
-          <strong>精品咖啡</strong>
-          <span>每日精選豆單</span>
-        </article>
-        <article>
-          <strong>線上訂位</strong>
-          <span>快速留下需求</span>
-        </article>
-        <article>
-          <strong>活動報名</strong>
-          <span>手沖課與咖啡賽</span>
-        </article>
-        <article>
-          <strong>可商業化</strong>
-          <span>可接表單與後台</span>
-        </article>
+        <dl class="hero-meta">
+          <div>
+            <dt>HOURS</dt>
+            <dd id="heroHours">每日 12:00–20:00</dd>
+          </div>
+          <div>
+            <dt>LOCATION</dt>
+            <dd>台中市北屯區南京東路三段12巷28弄23號</dd>
+          </div>
+          <div>
+            <dt>TEL</dt>
+            <dd><a href="tel:0975818368" id="heroPhone">0975-818-368</a></dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <section class="section" id="menu">
-      <div class="section-head">
-        <p class="eyebrow">Menu</p>
-        <h2>今日菜單</h2>
-        <p>顯示品項、分類、價格與圖片。正式營運可接 Google Sheet、Firebase 或 Django 後台更新。</p>
-      </div>
+    <!-- Brand Philosophy -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <p class="eyebrow">01 / Philosophy</p>
+          <h2>從烘焙到杯中，<br />一場純粹的無限循環。</h2>
+          <p>
+            如同莫比烏斯環（Möbius）沒有起點與終點的流暢曲面，我們相信一杯好咖啡是生豆產區、烘焙火候、水溫萃取與飲用者當下心境的彼此延續。
+          </p>
+          <p>
+            無論是一個人的午後閱讀、與朋友慢聊，或是參與店內舉辦的咖啡交流賽，Mobius Coffee 都希望成為你在城市裡最安心的停泊點。
+          </p>
 
-      <div class="filters">
-        <button class="filter active" data-filter="all">全部</button>
-        <button class="filter" data-filter="coffee">咖啡</button>
-        <button class="filter" data-filter="dessert">甜點</button>
-        <button class="filter" data-filter="special">限定</button>
-      </div>
-
-      <div class="menu-grid" id="menuGrid">
-        <article class="menu-item" data-category="coffee">
-          <img src="assets/latte.svg" alt="莫比烏斯拿鐵" />
-          <div class="menu-body">
-            <span class="pill">Coffee</span>
-            <h3>莫比烏斯拿鐵</h3>
-            <p>濃縮、鮮奶、焦糖堅果尾韻</p>
-            <strong>NT$ 130</strong>
-            <button class="mini-btn" data-product="莫比烏斯拿鐵">加入詢問</button>
+          <div class="pillars">
+            <article class="pillar">
+              <span class="pillar-num">∞</span>
+              <div>
+                <strong>自家精選烘焙</strong>
+                <p>嚴選手挑生豆，呈現乾淨平衡的甜感與厚度。</p>
+              </div>
+            </article>
+            <article class="pillar">
+              <span class="pillar-num">02</span>
+              <div>
+                <strong>當季單品手沖</strong>
+                <p>依產季更替微批次豆單，細膩詮釋花果風土。</p>
+              </div>
+            </article>
+            <article class="pillar">
+              <span class="pillar-num">03</span>
+              <div>
+                <strong>每日手作甜點</strong>
+                <p>低溫慢烤黑糖布丁、提拉米蘇與現烤奶油可頌。</p>
+              </div>
+            </article>
           </div>
-        </article>
+        </div>
 
-        <article class="menu-item" data-category="coffee">
-          <img src="assets/handdrip.svg" alt="單品手沖" />
-          <div class="menu-body">
-            <span class="pill">Hand Drip</span>
-            <h3>單品手沖</h3>
-            <p>依每日豆單提供風味選擇</p>
-            <strong>NT$ 160 起</strong>
-            <button class="mini-btn" data-product="單品手沖">加入詢問</button>
-          </div>
-        </article>
-
-        <article class="menu-item" data-category="dessert">
-          <img src="assets/pudding.svg" alt="黑糖布丁" />
-          <div class="menu-body">
-            <span class="pill">Dessert</span>
-            <h3>黑糖布丁</h3>
-            <p>濃厚蛋香與微苦焦糖</p>
-            <strong>NT$ 90</strong>
-            <button class="mini-btn" data-product="黑糖布丁">加入詢問</button>
-          </div>
-        </article>
-
-        <article class="menu-item" data-category="special">
-          <img src="assets/event.svg" alt="咖啡路人盃套餐" />
-          <div class="menu-body">
-            <span class="pill">Limited</span>
-            <h3>咖啡路人盃套餐</h3>
-            <p>黑咖啡試飲組與活動入場券</p>
-            <strong>NT$ 250</strong>
-            <button class="mini-btn" data-product="咖啡路人盃套餐">加入詢問</button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="split" id="reserve">
-      <div>
-        <p class="eyebrow">Reservation</p>
-        <h2>線上訂位</h2>
-        <p>
-          客人可直接填寫訂位資料。此版本會先在前端顯示送出成功，
-          你只要把 Google Form 欄位 ID 填入，就能正式收單。
-        </p>
-        <img class="side-image" src="assets/ig-5.svg" alt="咖啡館早晨圖片" />
-      </div>
-
-      <form class="form-card" id="reservationForm">
-        <label>姓名<input name="name" type="text" placeholder="請輸入姓名" required /></label>
-        <label>電話<input name="phone" type="tel" placeholder="09xx-xxx-xxx" required /></label>
-        <label>日期<input name="date" type="date" required /></label>
-        <label>時間
-          <select name="time" required>
-            <option value="">請選擇時間</option>
-            <option>12:00</option>
-            <option>13:00</option>
-            <option>14:00</option>
-            <option>15:00</option>
-            <option>16:00</option>
-            <option>17:00</option>
-            <option>18:00</option>
-            <option>19:00</option>
-          </select>
-        </label>
-        <label>人數<input name="people" type="number" min="1" max="12" value="2" required /></label>
-        <label>備註<textarea name="note" placeholder="例如：靠窗、生日、需要插座"></textarea></label>
-        <button type="submit" class="btn primary">送出訂位</button>
-        <p class="form-status" id="reservationStatus"></p>
-      </form>
-    </section>
-
-    <section class="section dark" id="events">
-      <div class="section-head">
-        <p class="eyebrow">Events</p>
-        <h2>咖啡活動報名</h2>
-        <p>適合放咖啡比賽、手沖課、杯測活動、品牌合作企劃。</p>
-      </div>
-
-      <div class="event-card">
-        <img src="assets/event.svg" alt="咖啡路人盃活動圖片" />
-        <div>
-          <span class="pill">Open Event</span>
-          <h3>咖啡路人盃</h3>
-          <p>不限豆種、不限烘焙、不限器材，只要是黑咖啡就能參賽。</p>
-          <form class="inline-form" id="eventForm">
-            <input name="eventName" type="text" placeholder="姓名" required />
-            <input name="eventPhone" type="tel" placeholder="電話" required />
-            <button class="btn primary" type="submit">我要報名</button>
-          </form>
-          <p class="form-status light" id="eventStatus"></p>
+        <div class="about-mosaic reveal" aria-label="空間與選豆影像">
+          <figure class="mosaic-card mosaic-main">
+            <img src="assets/photos/storefront.webp" alt="Mobius Coffee 台中北屯霧黑立面與木門外觀" width="365" height="281" loading="lazy" />
+          </figure>
+          <figure class="mosaic-card">
+            <img src="assets/photos/beans-scoop.webp" alt="咖啡師手工舀取新鮮烘焙咖啡豆" width="376" height="281" loading="lazy" />
+          </figure>
+          <figure class="mosaic-card">
+            <img src="assets/photos/brand-mug.webp" alt="陽光灑落木桌上的 Mobius 霧黑馬克杯" width="376" height="305" loading="lazy" />
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="section" id="instagram">
-      <div class="section-head">
-        <p class="eyebrow">Instagram Wall</p>
-        <h2>作品展示</h2>
-        <p>可放 IG 貼文、咖啡照片、比賽紀錄、甜點新品與品牌日常。</p>
-      </div>
+    <!-- Menu -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <p class="eyebrow">02 / Selected Menu</p>
+            <h2>今日菜單</h2>
+            <p class="section-desc">精選店內常駐義式、當季手沖、手作甜點與自家焙豆。可將想預留或詢問的品項加入訂位清單。</p>
+          </div>
 
-      <div class="ig-showcase">
-        <img src="assets/mobius-instagram-gallery.png" alt="Mobius Coffee Instagram 作品展示圖" />
+          <div class="filters" role="group" aria-label="菜單分類篩選">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button class="filter" type="button" data-filter="coffee" aria-pressed="false">咖啡</button>
+            <button class="filter" type="button" data-filter="dessert" aria-pressed="false">甜點</button>
+            <button class="filter" type="button" data-filter="special" aria-pressed="false">限定</button>
+            <button class="filter" type="button" data-filter="beans" aria-pressed="false">咖啡豆</button>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+
+        <p class="menu-footnote">※ 所有咖啡品項皆可免費客製冰熱；單品豆單與當日限量甜點以現場供應為準。</p>
       </div>
     </section>
 
+    <!-- Featured Event -->
+    <section class="section event-section" id="events">
+      <div class="container">
+        <div class="event-showcase reveal">
+          <figure class="event-media">
+            <img src="assets/photos/espresso-shot.webp" alt="咖啡路人盃 雙份義式濃縮萃取" width="376" height="306" loading="lazy" />
+            <figcaption class="event-tag">OPEN EVENT · 報名開放中</figcaption>
+          </figure>
+
+          <div class="event-body">
+            <p class="eyebrow">03 / Community Event</p>
+            <h2>咖啡路人盃</h2>
+            <p class="event-lead">
+              不限豆種、不限烘焙度、不限器材與沖煮方式——只要是一杯你喜歡的純粹黑咖啡，就能站上吧台與同好盲測交流。
+            </p>
+
+            <ul class="event-highlights">
+              <li><span>形式</span><strong>現場沖煮・黑咖啡友善盲測交流</strong></li>
+              <li><span>費用</span><strong>NT$ 250（含雙款試飲組與評分卡）</strong></li>
+              <li><span>地點</span><strong>Mobius Coffee 北屯門市</strong></li>
+            </ul>
+
+            <form class="event-form" id="eventForm" novalidate>
+              <div class="event-form-grid">
+                <label>
+                  <span>參賽／參加姓名</span>
+                  <input name="eventName" type="text" autocomplete="name" placeholder="請輸入姓名" required />
+                </label>
+                <label>
+                  <span>聯絡電話</span>
+                  <input name="eventPhone" type="tel" autocomplete="tel" placeholder="09xx-xxx-xxx" required />
+                </label>
+              </div>
+              <label>
+                <span>備註（選填）</span>
+                <input name="eventNote" type="text" placeholder="例如：預計使用手沖／愛樂壓，或純觀賽體驗" />
+              </label>
+              <div class="event-form-actions">
+                <button class="btn btn-primary" type="submit">送出活動報名</button>
+                <button class="btn btn-ghost" type="button" id="eventLineBtn">透過 LINE 詢問場次</button>
+              </div>
+              <div class="form-feedback" id="eventStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instagram Gallery -->
+    <section class="section gallery-section" id="instagram">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <p class="eyebrow">04 / Visual Journal</p>
+            <h2>作品展示</h2>
+            <p class="section-desc">記錄吧台日常、手沖光影、甜點出爐與店內每一刻靜謐風景。點擊任一照片可放大檢視。</p>
+          </div>
+          <a class="btn btn-outline btn-sm" id="igFollowLink" href="https://www.instagram.com/" target="_blank" rel="noopener">
+            追蹤 Instagram
+          </a>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Reservation -->
+    <section class="section reserve-section" id="reserve">
+      <div class="container reserve-grid">
+        <div class="reserve-info reveal">
+          <p class="eyebrow">05 / Reservation</p>
+          <h2>線上預約座位</h2>
+          <p>
+            歡迎提前預約座位或預留當日限量甜點。若為 6 人以上聚會、包場合作或咖啡體驗課程，也歡迎直接致電或透過 LINE 與我們聯繫。
+          </p>
+
+          <figure class="reserve-photo">
+            <img src="assets/photos/interior.webp" alt="Mobius Coffee 暖光吊燈與窗邊木桌座位" width="367" height="281" loading="lazy" />
+          </figure>
+
+          <div class="reserve-channels">
+            <a class="channel-card" id="reserveLineBtn" href="#reserve" target="_blank" rel="noopener">
+              <span class="channel-badge">LINE</span>
+              <div>
+                <strong>一鍵傳送 LINE 預約／詢問</strong>
+                <small>自動帶入目前表單或詢問清單品項</small>
+              </div>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="channel-card" href="tel:0975818368" id="reservePhoneLink">
+              <span class="channel-badge channel-badge--warm">TEL</span>
+              <div>
+                <strong>0975-818-368</strong>
+                <small>當日臨時訂位建議直接來電確認</small>
+              </div>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <form class="reserve-card reveal" id="reservationForm" novalidate>
+          <div class="inquiry-tray hidden" id="inquiryTray" aria-live="polite">
+            <div class="inquiry-tray-head">
+              <strong>已加入的詢問／預留品項</strong>
+              <button type="button" class="text-btn" id="clearInquiryBtn">清空</button>
+            </div>
+            <div class="inquiry-chips" id="inquiryChips"></div>
+          </div>
+
+          <div class="form-row-2">
+            <label>
+              <span>姓名 <em>*</em></span>
+              <input name="name" type="text" autocomplete="name" placeholder="請輸入您的稱呼" required />
+            </label>
+            <label>
+              <span>聯絡電話 <em>*</em></span>
+              <input name="phone" type="tel" autocomplete="tel" placeholder="09xx-xxx-xxx" required />
+            </label>
+          </div>
+
+          <div class="form-row-3">
+            <label>
+              <span>預約日期 <em>*</em></span>
+              <input name="date" id="reserveDate" type="date" required />
+            </label>
+            <label>
+              <span>預約時段 <em>*</em></span>
+              <select name="time" required>
+                <option value="">選擇時段</option>
+                <option value="12:00">12:00</option>
+                <option value="13:00">13:00</option>
+                <option value="14:00">14:00</option>
+                <option value="15:00">15:00</option>
+                <option value="16:00">16:00</option>
+                <option value="17:00">17:00</option>
+                <option value="18:00">18:00</option>
+                <option value="19:00">19:00</option>
+              </select>
+            </label>
+            <label>
+              <span>人數 <em>*</em></span>
+              <input name="people" type="number" min="1" max="12" value="2" required />
+            </label>
+          </div>
+
+          <label>
+            <span>備註需求</span>
+            <textarea name="note" id="reserveNote" rows="4" placeholder="例如：希望靠窗、需要插座、慶生，或想預留黑糖布丁"></textarea>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-block" id="reserveSubmitBtn">送出預約資料</button>
+          <p class="form-helper" id="reserveSyncNote">預約座位保留 10 分鐘；送出後將產生專屬預約編號，並提供一鍵複製或 LINE 傳送確認。</p>
+
+          <div class="form-feedback" id="reservationStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Location -->
     <section class="section map-section" id="map">
-      <div class="section-head">
-        <p class="eyebrow">Location</p>
-        <h2>店面位置</h2>
-        <p>顯示完整地址，並提供 Google Maps、Apple Maps 一鍵導航功能。</p>
-      </div>
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <p class="eyebrow">06 / Visit Us</p>
+            <h2>門市位置</h2>
+            <p class="section-desc">位於台中市北屯區南京東路三段靜謐巷弄內，鄰近主要幹道，歡迎散步前來喝一杯。</p>
+          </div>
+        </div>
 
-      <div class="map-card location-card">
-        <img src="assets/map.svg" alt="Mobius Coffee 地圖與店面位置視覺" />
-        <div class="location-info">
-          <span class="pill">Visit Us</span>
-          <h3>Mobius Coffee 店面位置</h3>
-          <p class="address" id="storeAddress">台中市北屯區南京東路三段12巷28弄23號</p>
-
-          <div class="contact-lines">
-            <p>電話：<a href="tel:0975818368">0975818368</a></p>
-            <p>Email：<a href="mailto:handsomeboy784@gmail.com">handsomeboy784@gmail.com</a></p>
+        <div class="location-grid reveal">
+          <div class="map-frame">
+            <iframe
+              title="Mobius Coffee Google 地圖位置"
+              src="https://maps.google.com/maps?q=%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E5%8D%97%E4%BA%AC%E6%9D%B1%E8%B7%AF%E4%B8%89%E6%AE%B512%E5%B7%B728%E5%BC%8423%E8%99%9F&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
           </div>
 
-          <div class="map-actions">
-            <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=台中市北屯區南京東路三段12巷28弄23號" target="_blank" rel="noopener">Google Maps 導航</a>
-            <a class="btn secondary" href="https://maps.apple.com/?q=台中市北屯區南京東路三段12巷28弄23號" target="_blank" rel="noopener">Apple Maps 導航</a>
-            <button class="btn copy-btn" type="button" data-copy="台中市北屯區南京東路三段12巷28弄23號">複製地址</button>
+          <div class="location-card">
+            <p class="eyebrow">Taichung Beitun</p>
+            <h3>Mobius Coffee</h3>
+            <p class="location-address" id="storeAddress">台中市北屯區南京東路三段12巷28弄23號</p>
+
+            <dl class="location-details">
+              <div>
+                <dt>營業時間</dt>
+                <dd id="locationHours">每日 12:00–20:00（公休另於 IG 公告）</dd>
+              </div>
+              <div>
+                <dt>聯絡電話</dt>
+                <dd><a href="tel:0975818368" id="locationPhone">0975-818-368</a></dd>
+              </div>
+              <div>
+                <dt>電子信箱</dt>
+                <dd><a href="mailto:handsomeboy784@gmail.com" id="locationEmail">handsomeboy784@gmail.com</a></dd>
+              </div>
+            </dl>
+
+            <div class="map-actions">
+              <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E5%8D%97%E4%BA%AC%E6%9D%B1%E8%B7%AF%E4%B8%89%E6%AE%B512%E5%B7%B728%E5%BC%8423%E8%99%9F" target="_blank" rel="noopener">Google Maps 導航</a>
+              <a class="btn btn-outline" href="https://maps.apple.com/?q=%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E5%8D%97%E4%BA%AC%E6%9D%B1%E8%B7%AF%E4%B8%89%E6%AE%B512%E5%B7%B728%E5%BC%8423%E8%99%9F" target="_blank" rel="noopener">Apple Maps</a>
+              <button class="btn btn-ghost" type="button" id="copyAddressBtn" data-copy="台中市北屯區南京東路三段12巷28弄23號">複製地址</button>
+            </div>
           </div>
-          <p class="hint">手機點選導航按鈕後，會自動開啟地圖 App 或瀏覽器地圖。</p>
         </div>
       </div>
     </section>
 
-    <section class="section faq-section">
-      <div class="section-head">
-        <p class="eyebrow">FAQ</p>
-        <h2>常見問題</h2>
-      </div>
+    <!-- FAQ -->
+    <section class="section faq-section" id="faq">
+      <div class="container faq-layout">
+        <div class="reveal">
+          <p class="eyebrow">07 / FAQ</p>
+          <h2>常見問題</h2>
+          <p class="section-desc">來訪前若有任何疑問，歡迎先參考以下說明，或直接透過電話與 LINE 聯繫我們。</p>
+        </div>
 
-      <div class="faq">
-        <details>
-          <summary>可以訂位嗎？</summary>
-          <p>可以，請使用線上訂位表單留下姓名、電話、日期、時間與人數。</p>
-        </details>
-        <details>
-          <summary>可以辦活動或包場嗎？</summary>
-          <p>可以，可透過活動報名或 Email 聯繫，告訴我們人數、日期與活動需求。</p>
-        </details>
-        <details>
-          <summary>網站資料可以真的收到嗎？</summary>
-          <p>可以。將表單串接 Google Form、Firebase 或 Django 後台後，就能正式收資料。</p>
-        </details>
+        <div class="faq-list reveal">
+          <details open>
+            <summary>如何預約座位？訂位會保留多久？</summary>
+            <p>可透過本頁線上預約表單、電話或 LINE 提前預約，訂位將為您保留 10 分鐘。若行程臨時變動或需要延後抵達，請提前來電告知。</p>
+          </details>
+          <details>
+            <summary>店內有提供插座、外帶或預約包場嗎？</summary>
+            <p>部分座位備有插座，若有需求請於預約備註中註明。所有飲品與多數甜點皆提供外帶；若為 6 人以上聚會、手沖課程或品牌包場合作，歡迎來信或致電洽詢。</p>
+          </details>
+          <details>
+            <summary>新手也可以參加「咖啡路人盃」嗎？</summary>
+            <p>非常歡迎！路人盃主打輕鬆友善的交流氛圍，不限豆種、烘焙度與器材，無論是日常手沖愛好者，或是想單純報名品飲觀賽的朋友都能參加。</p>
+          </details>
+          <details>
+            <summary>購買自家烘焙咖啡豆可以協助研磨嗎？</summary>
+            <p>可以。結帳或預約備註時告知您的沖煮器材（如手沖 V60、義式機、摩卡壺、冷萃或法式濾壓壺），我們會依器具為您客製合適的研磨刻度。</p>
+          </details>
+        </div>
       </div>
     </section>
   </main>
 
-  <a class="floating-cta" href="#reserve">訂位</a>
-
   <footer class="footer">
-    <p>© 2026 Mobius Coffee. 台中市北屯區南京東路三段12巷28弄23號</p>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">∞</span>
+        <div>
+          <strong>Mobius Coffee</strong>
+          <p>台中市北屯區南京東路三段12巷28弄23號 · 每日 12:00–20:00</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#menu">菜單</a>
+        <a href="#reserve">線上訂位</a>
+        <a href="#events">咖啡活動</a>
+        <a href="tel:0975818368">0975-818-368</a>
+        <a href="admin.html" class="footer-admin">門市管理</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <small>© <span id="copyrightYear">2026</span> Mobius Coffee. All rights reserved.</small>
+    </div>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- Floating Quick Reserve / Inquiry Pill -->
+  <a class="floating-cta" href="#reserve" id="floatingCta" aria-label="前往線上訂位">
+    <span class="floating-cta-label">線上訂位</span>
+    <span class="floating-badge hidden" id="floatingCount">0</span>
+  </a>
+
+  <!-- Gallery Lightbox -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <button class="lightbox-close" type="button" data-lightbox-close aria-label="關閉圖片預覽">×</button>
+      <div class="lightbox-stage">
+        <button class="lightbox-nav lightbox-prev" type="button" id="lightboxPrev" aria-label="上一張照片">‹</button>
+        <figure class="lightbox-figure">
+          <img id="lightboxImg" src="" alt="" />
+        </figure>
+        <button class="lightbox-nav lightbox-next" type="button" id="lightboxNext" aria-label="下一張照片">›</button>
+      </div>
+      <div class="lightbox-caption">
+        <div>
+          <span class="lightbox-cat" id="lightboxCat"></span>
+          <h3 id="lightboxTitle"></h3>
+          <p id="lightboxDesc"></p>
+        </div>
+        <span class="lightbox-counter" id="lightboxCounter">1 / 12</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="store.js?v=2.0"></script>
+  <script src="script.js?v=2.0"></script>
 </body>
 </html>

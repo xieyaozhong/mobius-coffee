@@ -3,66 +3,194 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mobius Coffee｜後台 Demo</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Mobius Coffee｜門市管理後台</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0c0a09" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=2.0" />
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="index.html">
-      <span class="brand-mark">∞</span>
-      <span>Mobius Admin</span>
-    </a>
-    <nav class="nav visible">
-      <a href="index.html">回前台</a>
-    </nav>
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">∞</span>
+        <span class="brand-text">
+          <strong>MOBIUS</strong>
+          <small>ADMIN CONSOLE</small>
+        </span>
+      </a>
+      <div class="admin-toolbar">
+        <a class="btn btn-outline btn-sm" href="index.html">返回官網前台</a>
+      </div>
+    </div>
   </header>
 
-  <main class="admin-page">
-    <section class="section">
-      <div class="section-head">
-        <p class="eyebrow">Admin Demo</p>
-        <h1>後台管理展示</h1>
-        <p>這是商業網站後台 Demo 介面，可作為未來 Django / Firebase 後台開發藍圖。</p>
+  <main class="admin-main">
+    <div class="container">
+      <div class="admin-header">
+        <div>
+          <p class="eyebrow">Operations &amp; Sync</p>
+          <h1>門市管理後台</h1>
+          <p class="section-desc">與官網前台即時同步。可管理訂位、活動報名、菜單上下架，並直接設定 LINE 與 Google Form 串接。</p>
+        </div>
+        <div class="admin-toolbar">
+          <button type="button" class="btn btn-ghost btn-sm" id="seedDemoBtn">填入示範筆數</button>
+          <button type="button" class="btn btn-primary btn-sm" id="refreshAdminBtn">重新整理</button>
+        </div>
       </div>
 
-      <img class="admin-hero-image" src="assets/hero-coffee.svg" alt="後台主視覺" />
+      <p class="admin-note" id="adminSyncNote">
+        目前資料儲存在此瀏覽器本機（<code>localStorage</code>）。若需跨裝置正式收單，請切換至「門市設定與串接」填入 Google Form 網址與欄位 ID，或綁定 LINE 官方帳號連結。
+      </p>
 
-      <div class="dashboard">
-        <article class="stat">
-          <span>今日訂位</span>
-          <strong id="todayReservations">12</strong>
+      <section class="admin-stats" aria-label="營運概覽">
+        <article class="admin-stat">
+          <span>總訂位筆數</span>
+          <strong id="statReservations">0</strong>
         </article>
-        <article class="stat">
+        <article class="admin-stat">
+          <span>待確認訂位</span>
+          <strong id="statPending">0</strong>
+        </article>
+        <article class="admin-stat">
           <span>活動報名</span>
-          <strong>38</strong>
+          <strong id="statEvents">0</strong>
         </article>
-        <article class="stat">
-          <span>菜單品項</span>
-          <strong>24</strong>
+        <article class="admin-stat">
+          <span>供應中品項</span>
+          <strong id="statMenu">0</strong>
         </article>
+      </section>
+
+      <div class="admin-tabs" role="tablist" aria-label="管理分類">
+        <button type="button" class="admin-tab is-active" data-tab="reservations" role="tab" aria-selected="true">訂位管理</button>
+        <button type="button" class="admin-tab" data-tab="events" role="tab" aria-selected="false">活動報名</button>
+        <button type="button" class="admin-tab" data-tab="menu" role="tab" aria-selected="false">菜單管理</button>
+        <button type="button" class="admin-tab" data-tab="settings" role="tab" aria-selected="false">門市設定與串接</button>
       </div>
 
-      <div class="admin-grid">
-        <section class="panel">
-          <h2>菜單管理</h2>
-          <table>
-            <tr><th>圖片</th><th>品項</th><th>分類</th><th>價格</th><th>狀態</th></tr>
-            <tr><td><img class="thumb" src="assets/latte.svg" alt=""></td><td>莫比烏斯拿鐵</td><td>咖啡</td><td>130</td><td>販售中</td></tr>
-            <tr><td><img class="thumb" src="assets/pudding.svg" alt=""></td><td>黑糖布丁</td><td>甜點</td><td>90</td><td>販售中</td></tr>
-            <tr><td><img class="thumb" src="assets/event.svg" alt=""></td><td>路人盃套餐</td><td>限定</td><td>250</td><td>活動中</td></tr>
-          </table>
-        </section>
+      <section class="admin-panel" id="panelReservations" data-panel="reservations">
+        <div class="admin-panel-head">
+          <h2>線上訂位紀錄</h2>
+          <div class="admin-toolbar">
+            <select id="resStatusFilter" class="status-select" aria-label="篩選訂位狀態">
+              <option value="all">全部狀態</option>
+              <option value="pending">待確認</option>
+              <option value="confirmed">已確認</option>
+              <option value="seated">已到店</option>
+              <option value="cancelled">已取消</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="exportResCsvBtn">匯出 CSV</button>
+          </div>
+        </div>
+        <div id="reservationsContainer"></div>
+      </section>
 
-        <section class="panel">
-          <h2>最新訂位</h2>
-          <ul class="admin-list">
-            <li>王先生 · 2 位 · 週六 14:00</li>
-            <li>林小姐 · 4 位 · 週日 16:30</li>
-            <li>陳先生 · 1 位 · 今天 19:00</li>
-          </ul>
-        </section>
-      </div>
-    </section>
+      <section class="admin-panel hidden" id="panelEvents" data-panel="events">
+        <div class="admin-panel-head">
+          <h2>咖啡活動報名</h2>
+          <div class="admin-toolbar">
+            <button type="button" class="btn btn-outline btn-sm" id="exportEvtCsvBtn">匯出 CSV</button>
+          </div>
+        </div>
+        <div id="eventsContainer"></div>
+      </section>
+
+      <section class="admin-panel hidden" id="panelMenu" data-panel="menu">
+        <div class="admin-panel-head">
+          <h2>菜單品項管理</h2>
+          <div class="admin-toolbar">
+            <button type="button" class="btn btn-ghost btn-sm" id="resetMenuBtn">還原預設菜單</button>
+          </div>
+        </div>
+
+        <form class="admin-form-card" id="addMenuForm">
+          <strong style="font-size:14px;color:var(--accent-bright)">＋ 新增菜單品項</strong>
+          <div class="admin-form-grid">
+            <label><span>品項名稱 *</span><input name="name" type="text" placeholder="例如：桂花燕麥拿鐵" required /></label>
+            <label><span>英文副標</span><input name="en" type="text" placeholder="例如：Osmanthus Oat Latte" /></label>
+            <label>
+              <span>分類 *</span>
+              <select name="category" required>
+                <option value="coffee">咖啡 (coffee)</option>
+                <option value="dessert">甜點 (dessert)</option>
+                <option value="special">限定 (special)</option>
+                <option value="beans">咖啡豆 (beans)</option>
+              </select>
+            </label>
+            <label><span>價格（NT$）*</span><input name="price" type="number" min="1" placeholder="150" required /></label>
+            <label><span>標籤（如 Seasonal / Iced）</span><input name="badge" type="text" placeholder="Seasonal" /></label>
+            <label>
+              <span>搭配圖片</span>
+              <select name="image">
+                <option value="assets/photos/latte-pour.webp">拿鐵拉花</option>
+                <option value="assets/photos/handdrip.webp">單品手沖</option>
+                <option value="assets/photos/iced-latte.webp">冰拿鐵</option>
+                <option value="assets/photos/espresso-shot.webp">雙份濃縮</option>
+                <option value="assets/photos/espresso-tonic.webp">濃縮特調</option>
+                <option value="assets/photos/pudding.webp">黑糖布丁</option>
+                <option value="assets/photos/tiramisu.webp">提拉米蘇</option>
+                <option value="assets/photos/croissant-latte.webp">奶油可頌</option>
+                <option value="assets/photos/beans-scoop.webp">咖啡豆勺</option>
+                <option value="assets/photos/bean-bag.webp">配方豆袋</option>
+                <option value="assets/photos/brand-mug.webp">霧黑馬克杯</option>
+              </select>
+            </label>
+          </div>
+          <label><span>風味描述</span><input name="description" type="text" placeholder="簡短描述風味層次與特色" /></label>
+          <label><span>風味標籤（以頓號或逗號分隔）</span><input name="notes" type="text" placeholder="桂花, 燕麥奶, 溫潤" /></label>
+          <div>
+            <button type="submit" class="btn btn-primary btn-sm">加入菜單並同步前台</button>
+          </div>
+        </form>
+
+        <div id="menuContainer"></div>
+      </section>
+
+      <section class="admin-panel hidden" id="panelSettings" data-panel="settings">
+        <div class="admin-panel-head">
+          <h2>門市資訊與外部串接</h2>
+        </div>
+
+        <form id="settingsForm" style="display:grid;gap:18px">
+          <div class="admin-form-grid">
+            <label><span>頂部公告文案</span><input name="announcement" type="text" /></label>
+            <label><span>營業時間顯示文字</span><input name="hoursText" type="text" /></label>
+            <label><span>聯絡電話</span><input name="phone" type="tel" /></label>
+            <label><span>電子信箱</span><input name="email" type="email" /></label>
+            <label><span>門市地址</span><input name="address" type="text" /></label>
+            <label><span>LINE 官方帳號連結（選填）</span><input name="lineUrl" type="url" placeholder="https://lin.ee/xxxxxxx（留空則用 LINE 分享預約文字）" /></label>
+            <label><span>Instagram 連結</span><input name="instagramUrl" type="url" /></label>
+            <label><span>Instagram 帳號名稱</span><input name="instagramHandle" type="text" placeholder="@mobius.coffee" /></label>
+          </div>
+
+          <div class="admin-form-card">
+            <strong style="font-size:14px;color:var(--accent-bright)">Google Form 訂位自動收單（選填）</strong>
+            <label><span>Form Response 網址</span><input name="googleFormUrl" type="url" placeholder="https://docs.google.com/forms/d/e/.../formResponse" /></label>
+            <div class="admin-form-grid">
+              <label><span>姓名欄位 ID</span><input name="gf_name" type="text" placeholder="entry.123456789" /></label>
+              <label><span>電話欄位 ID</span><input name="gf_phone" type="text" placeholder="entry.123456789" /></label>
+              <label><span>日期欄位 ID</span><input name="gf_date" type="text" placeholder="entry.123456789" /></label>
+              <label><span>時間欄位 ID</span><input name="gf_time" type="text" placeholder="entry.123456789" /></label>
+              <label><span>人數欄位 ID</span><input name="gf_people" type="text" placeholder="entry.123456789" /></label>
+              <label><span>備註欄位 ID</span><input name="gf_note" type="text" placeholder="entry.123456789" /></label>
+            </div>
+          </div>
+
+          <div>
+            <button type="submit" class="btn btn-primary">儲存設定並同步前台</button>
+          </div>
+        </form>
+      </section>
+    </div>
   </main>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="store.js?v=2.0"></script>
+  <script src="admin.js?v=2.0"></script>
 </body>
 </html>
