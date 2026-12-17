@@ -6,8 +6,12 @@
 
   const { escapeHtml } = store;
   let activeFilter = 'all';
+  let activeRoast = 'all';
+  let visibleMenuItems = [];
   let inquiryItems = store.getInquiry();
+  let lightboxItems = store.GALLERY_ITEMS;
   let lightboxIndex = 0;
+  let openLightboxWith = null;
 
   function showToast(message) {
     const region = document.getElementById('toastRegion');
@@ -182,37 +186,68 @@
     showToast(exists ? `已從詢問清單移除「${productName}」` : `已加入詢問清單：${productName}（共 ${inquiryItems.length} 項）`);
   }
 
+  function renderRoastMeter(level, label) {
+    const n = Math.max(1, Math.min(5, Number(level || 0)));
+    if (!label && !n) return '';
+    const dots = Array.from({ length: 5 }, (_, i) => `<i class="roast-dot${i < n ? ' is-on' : ''}"></i>`).join('');
+    return `<span class="roast-meter" aria-label="焙度 ${escapeHtml(label || '')}">${dots}<span>${escapeHtml(label || '')}</span></span>`;
+  }
+
+  function updateFilterCounts(allItems) {
+    const counts = { all: allItems.length, coffee: 0, noncoffee: 0, special: 0, beans: 0, dessert: 0 };
+    allItems.forEach(item => {
+      if (Object.prototype.hasOwnProperty.call(counts, item.category)) counts[item.category] += 1;
+    });
+    document.querySelectorAll('[data-count-for]').forEach(el => {
+      const key = el.dataset.countFor;
+      if (Object.prototype.hasOwnProperty.call(counts, key)) el.textContent = String(counts[key]);
+    });
+  }
+
   function renderMenu() {
     const grid = document.getElementById('menuGrid');
     if (!grid) return;
     const allItems = store.getMenu();
-    const visible = activeFilter === 'all'
+    updateFilterCounts(allItems);
+
+    const roastBar = document.getElementById('roastFilters');
+    if (roastBar) roastBar.classList.toggle('hidden', activeFilter !== 'beans');
+
+    let visible = activeFilter === 'all'
       ? allItems
       : allItems.filter(item => item.category === activeFilter);
+    if (activeFilter === 'beans' && activeRoast !== 'all') {
+      visible = visible.filter(item => item.roast === activeRoast);
+    }
+    visibleMenuItems = visible;
 
     if (!visible.length) {
-      grid.innerHTML = '<div class="admin-empty" style="grid-column:1/-1">此分類目前尚無供應品項。</div>';
+      grid.innerHTML = '<div class="admin-empty" style="grid-column:1/-1">此分類目前尚無符合條件的供應品項。</div>';
       return;
     }
 
-    grid.innerHTML = visible.map(item => {
+    grid.innerHTML = visible.map((item, idx) => {
       const added = inquiryItems.includes(item.name);
       const available = item.available !== false;
       const notes = Array.isArray(item.notes) ? item.notes : [];
       const priceLabel = item.priceNote || `NT$ ${Number(item.price || 0)}`;
+      const originMeta = [item.origin, item.process, item.weight].filter(Boolean).join(' · ');
+      const roastHtml = item.roast ? renderRoastMeter(item.roastLevel, item.roast) : '';
       return `
         <article class="menu-card ${available ? '' : 'is-soldout'}">
-          <div class="menu-card-media">
+          <button type="button" class="menu-card-media" data-menu-preview="${idx}" aria-label="放大檢視：${escapeHtml(item.name)}">
             <img src="${escapeHtml(item.image || 'assets/photos/brand-mug.webp')}" alt="${escapeHtml(item.name)}" loading="lazy" />
             <span class="menu-badge">${escapeHtml(item.badge || item.category)}</span>
+            <span class="menu-zoom-hint" aria-hidden="true">↗</span>
             ${available ? '' : '<span class="menu-soldout-tag">今日售完</span>'}
-          </div>
+          </button>
           <div class="menu-card-body">
             <div class="menu-card-head">
               <h3>${escapeHtml(item.name)}</h3>
               <span class="menu-price">${escapeHtml(priceLabel)}</span>
             </div>
             ${item.en ? `<p class="menu-en">${escapeHtml(item.en)}</p>` : ''}
+            ${(originMeta || roastHtml) ? `<div class="menu-bean-meta">${roastHtml}${originMeta ? `<span class="menu-origin">${escapeHtml(originMeta)}</span>` : ''}</div>` : ''}
             <p class="menu-desc">${escapeHtml(item.description || '')}</p>
             ${notes.length ? `<div class="menu-notes">${notes.map(n => `<span>${escapeHtml(n)}</span>`).join('')}</div>` : ''}
             <button
@@ -232,6 +267,14 @@
     document.querySelectorAll('.filter').forEach(btn => {
       btn.addEventListener('click', () => {
         activeFilter = btn.dataset.filter || 'all';
+        if (activeFilter !== 'beans') {
+          activeRoast = 'all';
+          document.querySelectorAll('.roast-filter').forEach(r => {
+            const isAll = r.dataset.roast === 'all';
+            r.classList.toggle('is-active', isAll);
+            r.setAttribute('aria-pressed', String(isAll));
+          });
+        }
         document.querySelectorAll('.filter').forEach(other => {
           const active = other === btn;
           other.classList.toggle('is-active', active);
@@ -241,7 +284,35 @@
       });
     });
 
+    document.querySelectorAll('.roast-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeRoast = btn.dataset.roast || 'all';
+        document.querySelectorAll('.roast-filter').forEach(other => {
+          const active = other === btn;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-pressed', String(active));
+        });
+        renderMenu();
+      });
+    });
+
     document.getElementById('menuGrid')?.addEventListener('click', event => {
+      const preview = event.target.closest('[data-menu-preview]');
+      if (preview && typeof openLightboxWith === 'function') {
+        const idx = Number(preview.dataset.menuPreview || 0);
+        const mapped = visibleMenuItems.map(item => {
+          const meta = [item.roast, item.origin, item.process, item.weight].filter(Boolean).join(' · ');
+          const price = item.priceNote || `NT$ ${Number(item.price || 0)}`;
+          return {
+            src: item.image || 'assets/photos/brand-mug.webp',
+            title: `${item.name} — ${price}`,
+            category: meta || item.badge || item.category,
+            caption: `${item.description || ''}${Array.isArray(item.notes) && item.notes.length ? `（風味：${item.notes.join('／')}）` : ''}`
+          };
+        });
+        openLightboxWith(mapped, idx);
+        return;
+      }
       const btn = event.target.closest('[data-toggle-product]');
       if (!btn || btn.disabled) return;
       toggleInquiryItem(btn.dataset.toggleProduct);
@@ -283,11 +354,12 @@
     const title = document.getElementById('lightboxTitle');
     const desc = document.getElementById('lightboxDesc');
     const counter = document.getElementById('lightboxCounter');
-    const total = store.GALLERY_ITEMS.length;
 
     const showAt = index => {
+      const total = lightboxItems.length || 1;
       lightboxIndex = ((index % total) + total) % total;
-      const item = store.GALLERY_ITEMS[lightboxIndex];
+      const item = lightboxItems[lightboxIndex];
+      if (!item) return;
       img.src = item.src;
       img.alt = item.title;
       cat.textContent = item.category;
@@ -296,12 +368,14 @@
       counter.textContent = `${lightboxIndex + 1} / ${total}`;
     };
 
-    const open = index => {
+    const open = (items, index) => {
+      lightboxItems = Array.isArray(items) && items.length ? items : store.GALLERY_ITEMS;
       showAt(index);
       box.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
       box.querySelector('.lightbox-close')?.focus();
     };
+    openLightboxWith = open;
 
     const close = () => {
       box.classList.add('hidden');
@@ -311,7 +385,7 @@
     document.getElementById('galleryGrid')?.addEventListener('click', event => {
       const btn = event.target.closest('[data-gallery-index]');
       if (!btn) return;
-      open(Number(btn.dataset.galleryIndex || 0));
+      open(store.GALLERY_ITEMS, Number(btn.dataset.galleryIndex || 0));
     });
 
     box.addEventListener('click', event => {

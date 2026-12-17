@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=2.0" />
+  <link rel="stylesheet" href="style.css?v=3.1" />
 
   <script type="application/ld+json">
   {
@@ -40,8 +40,8 @@
     "image": "https://xieyaozhong.github.io/mobius-coffee/assets/og-mobius.jpg",
     "telephone": "+886-975-818-368",
     "email": "handsomeboy784@gmail.com",
-    "servesCuisine": ["Specialty Coffee", "Pour Over", "Dessert"],
-    "priceRange": "NT$85–420",
+    "servesCuisine": ["Specialty Coffee", "Pour Over", "Tea", "Dessert"],
+    "priceRange": "NT$85–780",
     "acceptsReservations": true,
     "address": {
       "@type": "PostalAddress",
@@ -201,17 +201,28 @@
           </div>
 
           <div class="filters" role="group" aria-label="菜單分類篩選">
-            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
-            <button class="filter" type="button" data-filter="coffee" aria-pressed="false">咖啡</button>
-            <button class="filter" type="button" data-filter="dessert" aria-pressed="false">甜點</button>
-            <button class="filter" type="button" data-filter="special" aria-pressed="false">限定</button>
-            <button class="filter" type="button" data-filter="beans" aria-pressed="false">咖啡豆</button>
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">全部 <span class="filter-count" data-count-for="all">24</span></button>
+            <button class="filter" type="button" data-filter="coffee" aria-pressed="false">咖啡 <span class="filter-count" data-count-for="coffee">8</span></button>
+            <button class="filter" type="button" data-filter="noncoffee" aria-pressed="false">非咖啡 <span class="filter-count" data-count-for="noncoffee">4</span></button>
+            <button class="filter" type="button" data-filter="special" aria-pressed="false">限定 <span class="filter-count" data-count-for="special">2</span></button>
+            <button class="filter" type="button" data-filter="beans" aria-pressed="false">咖啡豆 <span class="filter-count" data-count-for="beans">7</span></button>
+            <button class="filter" type="button" data-filter="dessert" aria-pressed="false">甜點 <span class="filter-count" data-count-for="dessert">3</span></button>
           </div>
+        </div>
+
+        <div class="roast-filters hidden" id="roastFilters" role="group" aria-label="咖啡豆焙度篩選">
+          <span class="roast-filters-label">焙度篩選</span>
+          <button class="roast-filter is-active" type="button" data-roast="all" aria-pressed="true">全部焙度</button>
+          <button class="roast-filter" type="button" data-roast="淺焙" aria-pressed="false">淺焙</button>
+          <button class="roast-filter" type="button" data-roast="淺中焙" aria-pressed="false">淺中焙</button>
+          <button class="roast-filter" type="button" data-roast="中焙" aria-pressed="false">中焙</button>
+          <button class="roast-filter" type="button" data-roast="中深焙" aria-pressed="false">中深焙</button>
+          <button class="roast-filter" type="button" data-roast="深焙" aria-pressed="false">深焙</button>
         </div>
 
         <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
 
-        <p class="menu-footnote">※ 所有咖啡品項皆可免費客製冰熱；單品豆單與當日限量甜點以現場供應為準。</p>
+        <p class="menu-footnote">※ 所有咖啡飲品皆可客製冰熱，咖啡豆提供免費代客研磨（請於訂位／詢問備註沖煮器材）；單品豆單與當日限量甜點以現場供應為準。</p>
       </div>
     </section>
 
@@ -511,7 +522,7 @@
   <!-- Toast -->
   <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="store.js?v=2.0"></script>
-  <script src="script.js?v=2.0"></script>
+  <script src="store.js?v=3.0"></script>
+  <script src="script.js?v=3.0"></script>
 </body>
 </html>

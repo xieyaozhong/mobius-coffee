@@ -5,7 +5,7 @@
   if (!store) return;
 
   const { escapeHtml } = store;
-  const CAT_LABELS = { coffee: '咖啡', dessert: '甜點', special: '限定', beans: '咖啡豆' };
+  const CAT_LABELS = { coffee: '咖啡', noncoffee: '非咖啡', dessert: '甜點', special: '限定', beans: '咖啡豆' };
   const RES_STATUS = { pending: '待確認', confirmed: '已確認', seated: '已到店', cancelled: '已取消' };
   const EVT_STATUS = { confirmed: '已報名', checkedin: '已報到', cancelled: '已取消' };
 
@@ -166,6 +166,7 @@
                   <td>
                     <strong>${escapeHtml(m.name)}</strong>
                     ${m.en ? `<div style="font-size:11px;color:var(--muted)">${escapeHtml(m.en)}</div>` : ''}
+                    ${m.roast || m.origin ? `<div style="font-size:11px;color:var(--accent-bright)">${escapeHtml([m.roast, m.origin, m.process, m.weight].filter(Boolean).join(' · '))}</div>` : ''}
                   </td>
                   <td><span class="badge-soft">${escapeHtml(CAT_LABELS[m.category] || m.category)}</span></td>
                   <td>${escapeHtml(m.priceNote || `NT$ ${m.price}`)}</td>
@@ -392,7 +393,24 @@
     window.addEventListener('storage', renderAll);
   }
 
+  function populateImageOptions() {
+    const sel = document.getElementById('menuImageSelect');
+    if (!sel || !Array.isArray(store.PHOTO_OPTIONS)) return;
+    const groups = new Map();
+    store.PHOTO_OPTIONS.forEach(opt => {
+      const g = opt.group || '其他';
+      if (!groups.has(g)) groups.set(g, []);
+      groups.get(g).push(opt);
+    });
+    sel.innerHTML = [...groups.entries()].map(([g, opts]) => `
+      <optgroup label="${escapeHtml(g)}">
+        ${opts.map(o => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`).join('')}
+      </optgroup>
+    `).join('');
+  }
+
   function init() {
+    populateImageOptions();
     initTabs();
     bindEvents();
     renderAll();

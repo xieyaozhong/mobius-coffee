@@ -2,7 +2,8 @@
   'use strict';
 
   const KEYS = Object.freeze({
-    MENU: 'mobiusCoffeeMenuV2',
+    MENU: 'mobiusCoffeeMenuV3',
+    MENU_LEGACY: 'mobiusCoffeeMenuV2',
     RESERVATIONS: 'mobiusCoffeeReservationsV2',
     EVENTS: 'mobiusCoffeeEventsV2',
     SETTINGS: 'mobiusCoffeeSettingsV2',
@@ -97,6 +98,118 @@
       available: true
     },
     {
+      id: 'signature-cold-brew',
+      name: '冰萃冷釀黑咖啡',
+      en: 'Signature Cold Brew',
+      category: 'coffee',
+      badge: 'Cold Brew',
+      price: 140,
+      priceNote: 'NT$ 140',
+      description: '18 小時低溫慢萃，酒香果韻與絲滑黑可可收尾，搭手工透亮方冰。',
+      notes: ['微醺果香', '黑可可', '18h 慢萃'],
+      image: 'assets/photos/cold-brew.webp',
+      featured: true,
+      available: true
+    },
+    {
+      id: 'sicilian-lemon-coffee',
+      name: '西西里炙燒檸檬咖啡',
+      en: 'Sicilian Espresso Lemonade',
+      category: 'coffee',
+      badge: 'Iced',
+      price: 155,
+      priceNote: 'NT$ 155',
+      description: '現榨屏東綠檸檬汁、微糖平衡與雙份濃縮，點綴炙燒焦糖檸檬片。',
+      notes: ['屏東綠檸檬', '焦糖炙燒', '清爽酸甜'],
+      image: 'assets/photos/sicilian-coffee.webp',
+      featured: false,
+      available: true
+    },
+    {
+      id: 'velvet-flat-white',
+      name: '絲絨小白球（澳白）',
+      en: 'Velvet Flat White',
+      category: 'coffee',
+      badge: 'Hot',
+      price: 135,
+      priceNote: 'NT$ 135',
+      description: '雙份精粹濃縮搭極細緻薄微奶泡，保留更濃郁的堅果可可咖啡體。',
+      notes: ['精粹濃縮', '極細奶泡', '烤堅果'],
+      image: 'assets/photos/flat-white.webp',
+      featured: false,
+      available: true
+    },
+    {
+      id: 'classic-americano',
+      name: '經典美式黑咖啡',
+      en: 'House Americano',
+      category: 'coffee',
+      badge: 'Classic',
+      price: 110,
+      priceNote: 'NT$ 110',
+      description: '以雙份自家中深焙濃縮調和潔淨熱水或冰塊，順口明亮、帶著黑糖與烤堅果餘韻。',
+      notes: ['黑糖甜感', '烤堅果', '乾淨順口'],
+      image: 'assets/photos/brand-mug.webp',
+      featured: false,
+      available: true
+    },
+    {
+      id: 'uji-matcha-latte',
+      name: '宇治小山園抹茶拿鐵',
+      en: 'Uji Matcha Latte',
+      category: 'noncoffee',
+      badge: 'Matcha',
+      price: 160,
+      priceNote: 'NT$ 160',
+      description: '現刷京都宇治手摘抹茶，翠綠茶韻與鮮奶呈現優雅分層，回甘不澀。',
+      notes: ['京都宇治', '現刷茶筅', '清雅回甘'],
+      image: 'assets/photos/matcha-latte.webp',
+      featured: true,
+      available: true
+    },
+    {
+      id: 'kyoto-hojicha-latte',
+      name: '京都深焙焙茶鮮奶',
+      en: 'Kyoto Hojicha Latte',
+      category: 'noncoffee',
+      badge: 'Tea Latte',
+      price: 145,
+      priceNote: 'NT$ 145',
+      description: '炭焙莖茶獨有的溫潤焦糖堅果香，低咖啡因、午後與傍晚都安心。',
+      notes: ['炭焙茶香', '焦糖堅果', '低咖啡因'],
+      image: 'assets/photos/hojicha-latte.webp',
+      featured: false,
+      available: true
+    },
+    {
+      id: 'osmanthus-oolong-fizz',
+      name: '桂花烏龍氣泡冷泡',
+      en: 'Osmanthus Oolong Fizz',
+      category: 'noncoffee',
+      badge: 'Sparkling',
+      price: 135,
+      priceNote: 'NT$ 135',
+      description: '台灣高山金萱烏龍低溫冷泡，融合金黃桂花釀與細緻氣泡，清雅順口。',
+      notes: ['高山烏龍', '桂花釀', '微氣泡'],
+      image: 'assets/photos/osmanthus-oolong.webp',
+      featured: false,
+      available: true
+    },
+    {
+      id: 'valrhona-dark-cocoa',
+      name: '70% 法芙娜可可歐蕾',
+      en: 'Valrhona Dark Cocoa',
+      category: 'noncoffee',
+      badge: 'Cocoa',
+      price: 145,
+      priceNote: 'NT$ 145',
+      description: '莊園苦甜黑巧融於熱鮮奶，鋪上細緻可可碎，濃醇不膩口的大人系風味。',
+      notes: ['70% 黑巧', '法芙娜', '濃醇微苦'],
+      image: 'assets/photos/dark-cocoa.webp',
+      featured: false,
+      available: true
+    },
+    {
       id: 'brown-sugar-pudding',
       name: '黑糖焦糖布丁',
       en: 'Brown Sugar Custard Pudding',
@@ -167,16 +280,135 @@
       available: true
     },
     {
+      id: 'bean-ethiopia-washed',
+      name: '衣索比亞 耶加雪菲 果丁丁',
+      en: 'Ethiopia Yirgacheffe Worka',
+      category: 'beans',
+      badge: '淺焙・水洗',
+      origin: '衣索比亞',
+      process: '水洗',
+      roast: '淺焙',
+      roastLevel: 1,
+      weight: '227g（半磅）',
+      price: 480,
+      priceNote: 'NT$ 480',
+      description: '綻放清雅茉莉花與佛手柑香氣，入口明亮如檸檬紅茶，尾韻轉為白桃甜感。',
+      notes: ['茉莉花', '白桃', '佛手柑'],
+      image: 'assets/photos/bean-ethiopia-washed.webp',
+      featured: true,
+      available: true
+    },
+    {
+      id: 'bean-panama-geisha',
+      name: '巴拿馬 波奎特 藝伎',
+      en: 'Panama Boquete Geisha',
+      category: 'beans',
+      badge: '淺焙・蜜處理',
+      origin: '巴拿馬',
+      process: '蜜處理',
+      roast: '淺焙',
+      roastLevel: 1,
+      weight: '115g（四分之一磅）',
+      price: 780,
+      priceNote: 'NT$ 780',
+      description: '高海拔微批次藝伎，細緻橙花與水蜜桃果香交織，如高山烏龍般綿長甘甜。',
+      notes: ['橙花', '水蜜桃', '烏龍茶韻'],
+      image: 'assets/photos/bean-panama-geisha.webp',
+      featured: true,
+      available: true
+    },
+    {
+      id: 'bean-kenya-aa',
+      name: '肯亞 涅里 AA TOP',
+      en: 'Kenya Nyeri AA TOP',
+      category: 'beans',
+      badge: '淺中焙・水洗',
+      origin: '肯亞',
+      process: '肯亞式水洗',
+      roast: '淺中焙',
+      roastLevel: 2,
+      weight: '227g（半磅）',
+      price: 520,
+      priceNote: 'NT$ 520',
+      description: '飽滿多汁的黑醋栗與蔓越莓果酸，伴隨紅葡萄柚與蔗糖般的扎實甜度。',
+      notes: ['黑醋栗', '蔓越莓', '紅葡萄柚'],
+      image: 'assets/photos/bean-kenya-aa.webp',
+      featured: false,
+      available: true
+    },
+    {
+      id: 'bean-ethiopia-natural',
+      name: '衣索比亞 西達摩 桃可可',
+      en: 'Ethiopia Sidama Natural',
+      category: 'beans',
+      badge: '淺中焙・厭氧日曬',
+      origin: '衣索比亞',
+      process: '厭氧日曬',
+      roast: '淺中焙',
+      roastLevel: 2,
+      weight: '227g（半磅）',
+      price: 540,
+      priceNote: 'NT$ 540',
+      description: '奔放濃郁的熟草莓、藍莓果醬與水蜜桃軟糖香氣，收尾帶有滑順可可脂甜感。',
+      notes: ['熟草莓', '藍莓果醬', '蜜桃'],
+      image: 'assets/photos/bean-ethiopia-natural.webp',
+      featured: false,
+      available: true
+    },
+    {
+      id: 'bean-guatemala',
+      name: '瓜地馬拉 薇薇特南果',
+      en: 'Guatemala Huehuetenango',
+      category: 'beans',
+      badge: '中焙・水洗',
+      origin: '瓜地馬拉',
+      process: '水洗',
+      roast: '中焙',
+      roastLevel: 3,
+      weight: '227g（半磅）',
+      price: 450,
+      priceNote: 'NT$ 450',
+      description: '圓潤討喜的焦糖蘋果與烤杏仁香氣，融入牛奶巧克力般柔滑甜感，耐喝百搭。',
+      notes: ['焦糖蘋果', '烤杏仁', '牛奶巧克'],
+      image: 'assets/photos/bean-guatemala.webp',
+      featured: false,
+      available: true
+    },
+    {
       id: 'house-blend-beans',
       name: '自家烘焙配方豆（半磅）',
       en: 'House Blend 227g',
       category: 'beans',
-      badge: 'Roastery',
+      badge: '中深焙・配方',
+      origin: '衣索比亞 × 哥倫比亞',
+      process: '綜合配方',
+      roast: '中深焙',
+      roastLevel: 4,
+      weight: '227g（半磅）',
       price: 420,
       priceNote: 'NT$ 420',
-      description: '中深焙平衡調性，義式與手沖皆宜，在家也能重現店內溫暖香氣。',
-      notes: ['中深焙', '黑巧堅果', '227g'],
+      description: '中深焙平衡調性，義式與手沖皆宜，在家也能重現店內溫暖黑巧堅果香氣。',
+      notes: ['黑巧堅果', '焦糖甜感', '義式手沖'],
       image: 'assets/photos/bean-bag.webp',
+      featured: false,
+      available: true
+    },
+    {
+      id: 'bean-mandheling',
+      name: '蘇門答臘 黃金曼特寧',
+      en: 'Sumatra Golden Mandheling',
+      category: 'beans',
+      badge: '深焙・濕刨法',
+      origin: '印尼 蘇門答臘',
+      process: '三次手選濕刨',
+      roast: '深焙',
+      roastLevel: 5,
+      weight: '227g（半磅）',
+      price: 460,
+      priceNote: 'NT$ 460',
+      description: '厚實奶油般醇度，展現 80% 黑巧克力、杉木香料與焦糖甘草的沉穩餘韻。',
+      notes: ['80% 黑巧', '杉木香料', '厚實回甘'],
+      image: 'assets/photos/bean-mandheling.webp',
       featured: false,
       available: true
     }
@@ -195,6 +427,33 @@
     { src: 'assets/photos/croissant-latte.webp', title: '可頌與晨間拿鐵', category: 'Bakery', caption: '剛出爐的酥脆千層與溫熱霧黑陶杯。' },
     { src: 'assets/photos/brand-mug.webp', title: 'Mobius 霧黑馬克杯', category: 'Object', caption: '陽光灑落木桌，陪伴緩慢流動的午後。' },
     { src: 'assets/photos/bean-bag.webp', title: 'House Blend 配方豆', category: 'Roastery', caption: '把屬於 Mobius Coffee 的香氣帶回日常餐桌。' }
+  ]);
+
+  const PHOTO_OPTIONS = Object.freeze([
+    { value: 'assets/photos/latte-pour.webp', label: '拿鐵拉花', group: '咖啡飲品' },
+    { value: 'assets/photos/handdrip.webp', label: '單品手沖', group: '咖啡飲品' },
+    { value: 'assets/photos/iced-latte.webp', label: '琥珀髒髒冰拿鐵', group: '咖啡飲品' },
+    { value: 'assets/photos/espresso-shot.webp', label: '雙份濃縮', group: '咖啡飲品' },
+    { value: 'assets/photos/cold-brew.webp', label: '冰萃冷釀黑咖啡', group: '咖啡飲品' },
+    { value: 'assets/photos/sicilian-coffee.webp', label: '西西里炙燒檸檬咖啡', group: '咖啡飲品' },
+    { value: 'assets/photos/flat-white.webp', label: '絲絨小白球（澳白）', group: '咖啡飲品' },
+    { value: 'assets/photos/brand-mug.webp', label: '經典美式（霧黑馬克杯）', group: '咖啡飲品' },
+    { value: 'assets/photos/espresso-tonic.webp', label: '迷迭香濃縮特調', group: '咖啡飲品' },
+    { value: 'assets/photos/matcha-latte.webp', label: '宇治小山園抹茶拿鐵', group: '茶飲／非咖啡' },
+    { value: 'assets/photos/hojicha-latte.webp', label: '京都深焙焙茶鮮奶', group: '茶飲／非咖啡' },
+    { value: 'assets/photos/osmanthus-oolong.webp', label: '桂花烏龍氣泡冷泡', group: '茶飲／非咖啡' },
+    { value: 'assets/photos/dark-cocoa.webp', label: '70% 法芙娜可可歐蕾', group: '茶飲／非咖啡' },
+    { value: 'assets/photos/bean-ethiopia-washed.webp', label: '衣索比亞 耶加雪菲（淺焙）', group: '自家焙豆' },
+    { value: 'assets/photos/bean-panama-geisha.webp', label: '巴拿馬 波奎特藝伎（淺焙）', group: '自家焙豆' },
+    { value: 'assets/photos/bean-kenya-aa.webp', label: '肯亞 涅里 AA（淺中焙）', group: '自家焙豆' },
+    { value: 'assets/photos/bean-ethiopia-natural.webp', label: '衣索比亞 桃可可（淺中焙）', group: '自家焙豆' },
+    { value: 'assets/photos/bean-guatemala.webp', label: '瓜地馬拉 薇薇特南果（中焙）', group: '自家焙豆' },
+    { value: 'assets/photos/bean-bag.webp', label: '自家烘焙配方豆（中深焙）', group: '自家焙豆' },
+    { value: 'assets/photos/bean-mandheling.webp', label: '蘇門答臘 黃金曼特寧（深焙）', group: '自家焙豆' },
+    { value: 'assets/photos/beans-scoop.webp', label: '新鮮咖啡豆勺', group: '自家焙豆' },
+    { value: 'assets/photos/pudding.webp', label: '黑糖焦糖布丁', group: '甜點／其他' },
+    { value: 'assets/photos/tiramisu.webp', label: '濃縮酒香提拉米蘇', group: '甜點／其他' },
+    { value: 'assets/photos/croissant-latte.webp', label: '法式發酵奶油可頌', group: '甜點／其他' }
   ]);
 
   const DEFAULT_RESERVATIONS = Object.freeze([]);
@@ -246,8 +505,24 @@
 
   function getMenu() {
     const saved = readJson(KEYS.MENU, null);
-    if (!Array.isArray(saved) || !saved.length) return clone(DEFAULT_MENU);
-    return saved;
+    if (Array.isArray(saved) && saved.length) return saved;
+    const legacy = readJson(KEYS.MENU_LEGACY, null);
+    const merged = clone(DEFAULT_MENU);
+    if (Array.isArray(legacy) && legacy.length) {
+      const legacyById = new Map(legacy.filter(x => x && x.id).map(x => [x.id, x]));
+      merged.forEach(item => {
+        const prev = legacyById.get(item.id);
+        if (prev && prev.available === false) item.available = false;
+      });
+      const defaultIds = new Set(merged.map(x => x.id));
+      legacy.forEach(item => {
+        if (item && item.id && !defaultIds.has(item.id) && item.name) {
+          merged.push(item);
+        }
+      });
+    }
+    writeJson(KEYS.MENU, merged);
+    return merged;
   }
 
   function saveMenu(items) {
@@ -439,6 +714,7 @@
     KEYS,
     DEFAULT_SETTINGS,
     DEFAULT_MENU,
+    PHOTO_OPTIONS,
     GALLERY_ITEMS,
     getSettings,
     saveSettings,
